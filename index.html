@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profile Card | Frontend Wizards</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <article class="profile-card" data-testid="test-profile-card">
+        <figure class="avatar-section">
+            <img src="images/myprofile.jpg" alt="User avatar" data-testid="test-user-avatar" />
+        </figure>
+
+        <div class="info-section">
+            <header>
+                <h2 data-testid="test-user-name">Abdul Malik Lawal</h2>
+            </header>
+
+            <p data-testid="test-user-bio">
+                I’m a passionate Full Stack Developer from Lagos, Nigeria — building clean, user-friendly web apps using
+                Laravel and React.
+            </p>
+
+            <p class="time">
+                <strong>Current Time (ms):</strong>
+                <span id="user-time" data-testid="test-user-time"></span>
+            </p>
+
+            <nav aria-label="Social links" data-testid="test-user-social-links">
+                <ul>
+                    <li><a href="https://github.com/Abdulmalik388" target="_blank" rel="noopener noreferrer"
+                            data-testid="test-user-social-github">GitHub</a></li>
+                    <li><a href="https://www.linkedin.com/in/abdulmalik388/" target="_blank" rel="noopener noreferrer"
+                            data-testid="test-user-social-linkedin">LinkedIn</a></li>
+                </ul>
+            </nav>
+
+            <section class="lists">
+                <div class="list-block">
+                    <h3>Hobbies</h3>
+                    <ul data-testid="test-user-hobbies">
+                        <li>Coding</li>
+                        <li>Problem Solving</li>
+                        <li>Playing Football</li>
+                    </ul>
+                </div>
+
+                <div class="list-block">
+                    <h3>Dislikes</h3>
+                    <ul data-testid="test-user-dislikes">
+                        <li>Slow internet</li>
+                        <li>Bugs in production</li>
+                        <li>Messy code</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- 🧠 New Skills Section -->
+            <section class="skills">
+                <h3>Skills</h3>
+                <ul>
+                    <li>Html/Css/Js</li>
+                    <li>Laravel / PHP</li>
+                    <li>Blade</li>
+                    <li>Git (GitHub)</li>
+                    <li>React.js</li>
+                    <li>Bootstrap & Tailwind</li>
+                    <li>MySQL</li>
+                </ul>
+            </section>
+
+            <!-- 🚀 New Focus Section -->
+            <section class="focus">
+                <h3>Current Focus</h3>
+                <p>
+                    Currently improving my backend API design and learning advanced TypeScript for frontend projects.
+                </p>
+            </section>
+        </div>
+    </article>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

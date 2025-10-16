@@ -1,0 +1,234 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Poppins", sans-serif;
+    background: radial-gradient(circle at top left, #2a1650, #150a2d 60%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Floating Glow Animation */
+body::before {
+    content: "";
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, #8b5cf6 0%, transparent 70%);
+    filter: blur(150px);
+    top: -100px;
+    right: -100px;
+    opacity: 0.7;
+    animation: glowMove 10s infinite alternate ease-in-out;
+}
+
+body::after {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, #6366f1 0%, transparent 70%);
+    filter: blur(150px);
+    bottom: -80px;
+    left: -80px;
+    opacity: 0.6;
+    animation: glowMove 8s infinite alternate-reverse ease-in-out;
+}
+
+@keyframes glowMove {
+    0% {
+        transform: translate(0, 0);
+    }
+
+    100% {
+        transform: translate(40px, -40px);
+    }
+}
+
+.profile-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: row;
+    padding: 30px;
+    gap: 25px;
+    max-width: 850px;
+    width: 100%;
+    padding: 10px;
+    transition: all 0.4s ease;
+    z-index: 10;
+}
+
+.profile-card:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 12px 40px rgba(139, 92, 246, 0.4);
+}
+
+.avatar-section img {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 0 25px rgba(139, 92, 246, 0.4);
+    transition: all 0.5s ease;
+}
+
+.avatar-section img:hover {
+    box-shadow: 0 0 45px rgba(99, 102, 241, 0.7);
+    transform: rotate(2deg) scale(1.05);
+}
+
+.info-section {
+    flex: 1;
+    color: #e0e0ff;
+    animation: fadeIn 1.2s ease-in-out;
+}
+
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h2 {
+    margin-top: 0;
+    color: #ffffff;
+    font-size: 1.8rem;
+    background: linear-gradient(90deg, #a78bfa, #6366f1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+p {
+    color: #d4d4ff;
+    line-height: 1.6;
+}
+
+.time strong {
+    color: #a78bfa;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    padding: 0;
+    margin: 15px 0;
+    gap: 12px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #c4b5fd;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: rgba(139, 92, 246, 0.15);
+    transition: all 0.3s ease;
+}
+
+nav a:hover {
+    background: rgba(139, 92, 246, 0.4);
+    color: #fff;
+}
+
+.lists {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 35px;
+    margin-top: 20px;
+}
+
+.list-block h3 {
+    margin-bottom: 6px;
+    color: #a5b4fc;
+}
+
+.list-block ul {
+    list-style: circle;
+    padding-left: 20px;
+    color: #e5e7eb;
+}
+
+.skills,
+.focus {
+    margin-top: 1.5rem;
+    text-align: left;
+}
+
+.skills h3,
+.focus h3 {
+    color: #c4b5fd;
+    margin-bottom: 0.5rem;
+}
+
+.skills ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.skills li {
+    background: rgba(255, 255, 255, 0.08);
+    margin-bottom: 0.4rem;
+    padding: 0.4rem 0.6rem;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    transition: all 0.3s ease;
+}
+
+.skills li:hover {
+    background: rgba(139, 92, 246, 0.4);
+    color: #fff;
+}
+
+.focus p {
+    background: rgba(255, 255, 255, 0.08);
+    padding: 0.6rem 0.8rem;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    color: #dcdcdc;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .profile-card {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .avatar-section img {
+        width: 150px;
+        height: 150px;
+    }
+
+    nav ul {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .lists {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .skills,
+    .focus {
+        text-align: center;
+    }
+}
